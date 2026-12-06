@@ -139,7 +139,7 @@ On this particular WSL machine the system DNS poisons `www.reddit.com`, so the r
 | Solvable daily floors | 500-seed BFS solvability test in `src/shared/floor.test.ts` |
 | Concurrent moves don't get lost | TTL mutex + WATCH commits, tested with two simultaneous moves in `src/server/core/edge.test.ts` |
 | No mocked core behavior | Every claim above runs on the real post. The only seeded content is the deterministic floor generator (a rule, not a fixture). |
-| Tests | `npm test` — 35 passing tests, 0 type errors, 0 lint errors |
+| Tests | `npm test` — 41 passing tests, 0 type errors, 0 lint errors |
 
 ## Security and reliability
 
