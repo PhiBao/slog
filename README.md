@@ -90,19 +90,9 @@ Built from scratch during the Nov 11 – Dec 8, 2026 submission window, starting
 
 ## Architecture
 
-```
-Reddit post (webview: splash inline / game expanded)
-   │  typed tRPC calls over /api/trpc
-   ▼
-Devvit Node server (Hono + tRPC, serverless per request)
-   ├─ shared-floor rules & move validation (pure, tested)
-   ├─ optimistic Redis commits + per-user move budgets
-   ├─ cron: daily floor + arena post; idle crawl
-   └─ triggers: install/upgrade roll; comment war-room reply
-   │
-   ▼
-Redis (shared state) + Reddit API (identity, posts, comments, flair, snoovatars)
-```
+![Slog architecture: snailherds play in the Reddit post webview; typed tRPC calls reach the Devvit Node server, which enforces one move per player per day against shared Redis state, while the scheduler and comment triggers drive the daily floor and Reddit API posts](docs/diagrams/slog-architecture.png)
+
+_The whole system runs on Devvit: the webview talks only to the server’s typed tRPC endpoints; the server validates every move against shared Redis state; cron rolls the daily floor and the idle crawl; triggers power the war-room replies and the floor-close recap. Source: [`docs/diagrams/slog-architecture.html`](docs/diagrams/slog-architecture.html)._
 
 No separate backend, database, or hosting is used — the required infrastructure is entirely Devvit's. All persistent data is in Redis because webview `localStorage` is wiped on every app version update. The client is untrusted: state and identity are recomputed on the server for every action.
 
@@ -114,7 +104,7 @@ Prerequisites: Node 24 (`.nvmrc`), a Reddit account that can install Devvit apps
 npm install
 npx devvit login
 npm run dev        # playtest (watch mode) against r/slogslogslog_dev
-npm test           # types + lint + 35 unit tests + production build
+npm test           # types + lint + 41 unit tests + production build
 npm run deploy     # npm test + `devvit upload` (PRIVATE build only)
 ```
 
