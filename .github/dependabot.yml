@@ -7,7 +7,10 @@ updates:
       interval: "cron"
       cronjob: "0 17 * * 1,2" # At 5pm on Monday and Tuesday - https://crontab.guru/
       timezone: "America/New_York"
-    open-pull-requests-limit: 10 # Optional: prevents PR spam by limiting active updates
+    # Temporarily frozen during hackathon judging (through 2026-12-17):
+    # version-update PRs are disabled so the reviewed dependency set stays
+    # stable. Security updates remain enabled in repository settings.
+    open-pull-requests-limit: 0 # Optional: prevents PR spam by limiting active updates
     ignore:
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
@@ -56,3 +59,4 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 0
